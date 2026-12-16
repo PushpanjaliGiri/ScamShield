@@ -118,3 +118,13 @@ th { color:var(--muted) }
 @media(prefers-reduced-motion:reduce) {
   * { animation:none!important; transition:none!important; scroll-behavior:auto!important }
 }
+
+.pages-notice {
+  padding: 12px 5%;
+  background: #103337;
+  color: white;
+  text-align: center;
+  font-size: 15px;
+}
+.pages-notice a { text-decoration: underline; margin-left: 6px }
+body:has(.pages-notice) :disabled { opacity: .65; cursor: not-allowed; transform: none }

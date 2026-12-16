@@ -1,3 +1,4 @@
+const onPages = location.hostname.endsWith('.github.io')
 const find = selector => document.querySelector(selector)
 const paths = {
   shield: 'M12 2L3 6v6q1 7 9 10 8-3 9-10V6Z M8 12l3 3 5-6',
@@ -46,12 +47,13 @@ if (find('#scanner')) {
   if (!categories[selected]) selected = 0
   const input = find('#content')
   const results = find('#results')
+  if (onPages) results.textContent = 'Run ScamShield locally to analyze content and see results.'
   const initial = results.innerHTML
   const submit = find('#scanner .btn')
   let revision = 0
   function resetResult() {
     revision++
-    submit.disabled = false
+    submit.disabled = onPages
     input.setCustomValidity('')
     results.innerHTML = initial
     find('#score').textContent = '— / 100'
@@ -78,6 +80,7 @@ if (find('#scanner')) {
   find('#scanner').onreset = resetResult
   find('#scanner').onsubmit = async event => {
     event.preventDefault()
+    if (onPages) return
     if (!input.value.trim()) {
       input.setCustomValidity('Enter content.')
       return input.reportValidity()
@@ -194,12 +197,24 @@ async function loadAccount() {
     if (privatePage) find('main p').textContent = 'Could not load saved scans. Please reload.'
   }
 }
-loadAccount()
+if (onPages) {
+  const notice = document.createElement('aside')
+  notice.className = 'pages-notice'
+  notice.innerHTML = `Scanning, accounts, dashboard and history require Spring Boot and MySQL running locally.
+    <a href="https://github.com/PushpanjaliGiri/ScamShield#local-setup">Local setup instructions</a>`
+  find('header').after(notice)
+  document.querySelectorAll('#account input, #account button, #scanner textarea, #scanner .row button, .filters input, .filters select')
+    .forEach(control => control.disabled = true)
+  if (find('#account')) find('#account p').textContent = 'Account access is available only in the local app.'
+  if (find('#stats') || find('table')) find('main p').textContent = 'Open the local app and sign in to view your saved scans.'
+} else {
+  loadAccount()
+}
 window.addEventListener('pageshow', event => {
   if (event.persisted) location.reload()
 })
 
-if (find('#account')) {
+if (!onPages && find('#account')) {
   const password = find('#password')
   const confirmPassword = find('#confirm')
   find('#toggle').onclick = event => {
