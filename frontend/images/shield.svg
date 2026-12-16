@@ -1,0 +1,25 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 460">
+<defs>
+ <radialGradient id="halo"><stop stop-color="#10b981" stop-opacity=".6"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+ <linearGradient id="rim" x2=".7" y2="1"><stop stop-color="#edfffa"/><stop offset=".32" stop-color="#32ffca"/><stop offset=".65" stop-color="#068874"/><stop offset="1" stop-color="#82ffcf"/></linearGradient>
+ <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#08a58a"/><stop offset=".52" stop-color="#08534f"/><stop offset="1" stop-color="#061c2d"/></linearGradient>
+ <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="9"/></filter>
+ <path id="s" d="M270 85Q324 122 390 133V213Q389 308 270 375Q151 308 150 213V133Q216 122 270 85Z"/>
+ <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1" fill="#63ffdf" opacity=".25"/></pattern>
+</defs>
+<ellipse cx="270" cy="230" rx="270" ry="230" fill="url(#halo)"/>
+<g fill="none" stroke="#32eabd">
+<circle cx="270" cy="230" r="169" stroke-opacity=".32" stroke-width="1" stroke-dasharray="none"/>
+<circle cx="270" cy="230" r="184" stroke-opacity=".32" stroke-width="4" stroke-dasharray="1 8"/>
+<circle cx="270" cy="230" r="205" stroke-opacity=".32" stroke-width="1" stroke-dasharray="190 22 2 22"/>
+<circle cx="270" cy="230" r="225" stroke-opacity=".32" stroke-width="1" stroke-dasharray="2 8"/>
+<circle cx="270" cy="230" r="205" stroke-dasharray="68 254" stroke-width="2"/>
+</g>
+<circle cx="459" cy="310" r="4" fill="#57ffd0"/><circle cx="325" cy="428" r="4" fill="#57ffd0"/><circle cx="133" cy="383" r="4" fill="#57ffd0"/><circle cx="68" cy="198" r="4" fill="#57ffd0"/><circle cx="227" cy="30" r="4" fill="#57ffd0"/><circle cx="460" cy="153" r="4" fill="#57ffd0"/>
+<use href="#s" fill="#13f7b2" stroke="#24ffc0" stroke-width="9" filter="url(#blur)"/>
+<use href="#s" fill="url(#glass)" stroke="url(#rim)" stroke-width="9"/>
+<use href="#s" fill="url(#dots)" stroke="#8dffdc" transform="translate(27 23) scale(.9)"/>
+<path d="M270 91V368Q155 303 155 213V137Q217 127 270 91" fill="#80ffdf" opacity=".1"/>
+<path d="M220 224l35 35 69-76" fill="none" stroke="#00ffac" stroke-width="24" filter="url(#blur)"/>
+<path d="M220 224l35 35 69-76" fill="none" stroke="#defff5" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"/>
+</svg>

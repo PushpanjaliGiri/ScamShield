@@ -1,0 +1,17 @@
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(120) NOT NULL,
+    email VARCHAR(254) NOT NULL UNIQUE,
+    password_hash VARCHAR(60) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS scan_history (
+    id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+    user_id BIGINT NOT NULL,
+    category VARCHAR(16) NOT NULL,
+    score INT NOT NULL CHECK (score BETWEEN 0 AND 100),
+    risk_level VARCHAR(8) NOT NULL,
+    scanned_at TIMESTAMP(6) NOT NULL,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    INDEX user_scans (user_id, scanned_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>History | ScamShield</title>
+  <link rel="icon" href="images/shield.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<header></header>
+<main>
+<small>Your account</small><h1>Scan history</h1><p>Only category, time, score and risk level are saved to your account. Entered content is never saved by ScamShield.</p>
+<div class="panel">
+<div class="filters"><input type="search" id="search" aria-label="Search history" placeholder="Search category, date or score">
+<select id="category" aria-label="Category"><option value="">All categories</option></select>
+<select id="risk" aria-label="Risk"><option value="">All risk levels</option><option>High</option><option>Medium</option><option>Low</option></select></div>
+<table><thead><tr><th>Scam category</th><th>Scan date</th><th>Risk score</th><th>Risk level</th></tr></thead><tbody></tbody></table>
+<p id="empty" hidden>No scans match these filters.</p></div>
+</main>
+<footer></footer>
+</body>
+</html>

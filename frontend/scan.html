@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scan | ScamShield</title>
+  <link rel="icon" href="images/shield.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<header></header>
+<main>
+<small>Rule-based scanner</small><h1>Scan suspicious content</h1>
+<p>Remove private details before scanning. The server checks text without opening links. A low score cannot guarantee safety.</p>
+<p id="saving"></p>
+<form id="scanner">
+<div class="grid" id="categories" role="group" aria-label="Scan category"></div>
+<div class="split">
+  <div class="panel">
+    <label for="content" id="prompt"></label>
+    <textarea id="content" required maxlength="5000" rows="8"></textarea>
+    <div class="row"><button class="btn"><span data-icon="scan"></span>Analyze</button>
+    <button type="reset" class="outline">Clear</button></div>
+  </div>
+  <div class="panel" aria-live="polite">
+    <h2>Risk score</h2>
+    <div id="score">— / 100</div>
+    <div class="row"><span class="Low">Low 0–32</span><span class="Medium">Medium 33–66</span><span class="High">High 67–100</span></div>
+    <div id="results"><p>Analyze content to see warning signs and safety recommendations.</p></div>
+  </div>
+</div></form>
+</main>
+<footer></footer>
+</body>
+</html>

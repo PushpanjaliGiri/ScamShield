@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login | ScamShield</title>
+  <link rel="icon" href="images/shield.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<header></header>
+<main>
+<form class="panel auth" id="account" autocomplete="off">
+  <small>ScamShield account</small><h1>Login</h1>
+  <p>Sign in to access your saved scans.</p>
+
+  <label for="email">Email</label><input type="email" id="email" required>
+  <label for="password">Password</label>
+  <div class="password"><input type="password" id="password" required minlength="8" placeholder="At least 8 characters"><button type="button" id="toggle">Show</button></div>
+
+  <button class="btn">Login</button>
+  <div role="status"></div>
+  New to ScamShield? <a href="register.html">Register</a>
+</form>
+</main>
+<footer></footer>
+</body>
+</html>
